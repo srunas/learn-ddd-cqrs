@@ -15,6 +15,14 @@ dependency:
 	go install github.com/not-for-prod/clay/cmd/protoc-gen-goclay@latest
 	# code generators
 	go install github.com/not-for-prod/implgen@latest
+	# commonly used dependencies
+	go get github.com/shopspring/decimal@latest
+	go get github.com/not-for-prod/proterror@latest
+	go get github.com/not-for-prod/clay@latest
+	go get github.com/samber/lo@latest
+	go get github.com/avito-tech/go-transaction-manager@latest
+	go get github.com/google/uuid@latest
+
 
 .PHONY: init
 init: dependency

@@ -10,7 +10,7 @@ func {{ .FuncName }}(db XODB{{ goparamlist .Fields true true }}) ({{ if not .Ind
 	const sqlstr = `SELECT ` +
 		`{{ colnames .Type.Fields }} ` +
 		`FROM {{ $table }} ` +
-		`WHERE {{ colnamesquery .Fields false " AND " }}`
+		`WHERE {{ colnamesquery .Fields false " AND " }} FOR UPDATE`
 
 	// run query
 	XOLog(sqlstr{{ goparamlist .Fields true false }})
