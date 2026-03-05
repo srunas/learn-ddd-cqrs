@@ -10,6 +10,7 @@ require (
 )
 
 require (
+	github.com/avito-tech/go-transaction-manager v1.5.1 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/fsnotify/fsnotify v1.9.0 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.11 // indirect

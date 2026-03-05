@@ -4,6 +4,13 @@ import (
 	"context"
 
 	"firestarter/config"
+	"firestarter/internal/application/service/library"
+	library_service "firestarter/internal/application2/service/library-service"
+	"firestarter/internal/domain/repository"
+	"firestarter/internal/domain/service"
+	book_repository "firestarter/internal/infrastructure/repository/book-repository"
+	library_repository "firestarter/internal/infrastructure/repository/library-repository"
+	supplystore_repository "firestarter/internal/infrastructure/repository/supplystore-repository"
 
 	"github.com/not-for-prod/observer/logger"
 	"github.com/not-for-prod/observer/logger/zap"
@@ -29,6 +36,14 @@ func main() {
 			config.Instance,
 			initLogger,
 			initTracer,
+			book_repository.NewImplementation,
+			library_repository.NewImplementation,
+			supplystore_repository.NewImplementation,
+			// ex1
+			library.New,
+			// ex2
+			fx.Annotate(book_repository.NewImplementation, fx.As(new(repository.Book))),
+			fx.Annotate(library_service.NewImplementation, fx.As(new(service.Book))),
 		),
 	).Run()
 }
